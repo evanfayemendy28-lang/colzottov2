@@ -4,9 +4,26 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8f4e8">
-  <meta name="description" content="Un carnet de cuisson pour noter vos essais de colzotto, un plat de blé façon risotto. Gardez vos repères de temps, de bouillon et de texture.">
+  <meta name="description" content="Notez le temps de cuisson du blé, le volume de bouillon et la texture de votre colzotto. Comparez deux essais en changeant un seul élément à la fois.">
   <title>Carnet de cuisson du colzotto</title>
   <link rel="canonical" href="https://colzotto.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="Carnet du colzotto">
+  <meta property="og:url" content="https://colzotto.com/">
+  <meta property="og:title" content="Carnet de cuisson du colzotto">
+  <meta property="og:description" content="Notez le temps de cuisson du blé, le volume de bouillon et la texture de votre colzotto. Comparez deux essais en changeant un seul élément à la fois.">
+  <meta property="og:image" content="https://colzotto.com/assets/colzotto-cuisson.jpg">
+  <meta property="og:image:alt" content="Blé, petits pois et carottes dans une sauteuse">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "url": "https://colzotto.com/",
+      "name": "Carnet du colzotto",
+      "inLanguage": "fr"
+    }
+  </script>
   <link rel="stylesheet" href="style.css">
   <script src="carnet.js" defer></script>
 </head>
@@ -16,6 +33,7 @@
       <a class="brand" href="#accueil">Carnet du colzotto</a>
       <nav aria-label="Navigation principale">
         <a href="#essai">Mon essai</a>
+        <a href="#comparer">Comparer deux cuissons</a>
         <a href="https://colzotto.fr/recette.html">Recette de base</a>
       </nav>
     </div>
@@ -24,7 +42,7 @@
     <section class="hero" aria-labelledby="titre">
       <div class="intro">
         <p class="eyebrow">Blé façon risotto</p>
-        <h1 id="titre">Carnet de cuisson</h1>
+        <h1 id="titre">Carnet de cuisson du colzotto</h1>
         <p class="lede">Combien de bouillon as-tu versé ? À quel moment le blé est devenu tendre ? Garde les repères qui t’aideront au prochain essai.</p>
         <a class="button" href="#essai">Noter ma cuisson</a>
       </div>
@@ -41,7 +59,7 @@
           <li>Indique le volume de bouillon réellement versé. La <a href="https://colzotto.fr/recette.html#ingredients">liste des ingrédients</a> te donne les quantités de départ.</li>
           <li>Décris la texture et ce que tu ajusterais la prochaine fois.</li>
         </ol>
-        <p>Les notes sont conservées dans ce navigateur.</p>
+        <p>Ton dernier essai est conservé dans ce navigateur. Garde une copie de tes notes si tu veux les comparer plus tard.</p>
         <p>Pour ton prochain essai, découvre les <a href="https://colzotto.fr/variantes.html">variantes du colzotto</a> aux champignons, aux légumes de printemps ou sans fromage.</p>
       </div>
       <form class="sheet" id="carnet">
@@ -60,6 +78,19 @@
         <p id="statut" class="status" role="status"></p>
         <noscript>Active JavaScript pour conserver tes notes dans le navigateur.</noscript>
       </form>
+    </section>
+    <section class="journal" id="comparer" aria-labelledby="comparer-titre">
+      <div>
+        <h2 id="comparer-titre">Comment comparer deux cuissons de colzotto ?</h2>
+        <p>Choisis un seul ajustement pour le prochain essai, comme le volume de bouillon ou la durée à feu doux. Garde la même quantité de blé pour comparer le résultat.</p>
+      </div>
+      <div class="guide">
+        <ol>
+          <li>Pour chaque essai, compte le temps à partir du premier ajout de bouillon et note le volume total versé.</li>
+          <li>Goûte le blé au même moment, juste avant d’<a href="https://colzotto.fr/recette.html#assaisonner-et-servir">assaisonner le colzotto</a>. Note si les grains sont fermes ou tendres et s’il reste du bouillon au fond de la sauteuse.</li>
+          <li>Une fois que la texture te convient, garde ces repères pour la prochaine idée composée dans l’<a href="https://colzotto.fr/atelier.html">atelier de variantes du colzotto</a>.</li>
+        </ol>
+      </div>
     </section>
   </main>
   <footer class="wrap footer">
