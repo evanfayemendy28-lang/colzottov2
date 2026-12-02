@@ -168,3 +168,26 @@ textarea { resize: vertical; }
   html { scroll-behavior: auto; }
   .button { transition: none; }
 }
+
+.history { padding-block: clamp(2.5rem, 6vw, 5rem); border-top: 1px solid var(--line); }
+.history h2 { margin-bottom: .65rem; }
+.history .sheet { box-shadow: none; }
+.history .sheet label { margin-bottom: .95rem; }
+.history-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1rem; }
+.history select {
+  width: 100%;
+  min-width: 0;
+  padding: .65rem .75rem;
+  border: 1px solid #a29681;
+  border-radius: 2px;
+  background: #fff;
+  color: var(--ink);
+  font: 1rem/1.4 var(--sans);
+}
+.history dl { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin: 0 0 1rem; }
+.history dt { color: var(--muted); font-size: .9rem; }
+.history dd { margin: 0; color: var(--gold-ink); font-size: 1.15rem; font-weight: 700; }
+.history-notes { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.history-delta { margin: 1rem 0 0; padding: .85rem 1rem; border-left: 2px solid var(--gold); background: #f5eddb; }
+.history + .journal { border-top: 1px solid var(--line); }
+.form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem 1rem; }

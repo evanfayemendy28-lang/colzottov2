@@ -32,8 +32,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&amp;display=swap">
-  <link rel="stylesheet" href="style.css?v=2">
-  <script src="carnet.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=3">
+  <script src="carnet.js?v=3" defer></script>
 </head>
 <body>
   <a class="skip" href="#accueil">Aller au contenu</a>
@@ -43,7 +43,8 @@
       <a class="brand" href="#accueil"><span class="brand-mark" aria-hidden="true">C</span><span>Carnet<br>du colzotto</span></a>
       <nav class="navlinks" aria-label="Navigation principale">
         <a href="#essai">Mon essai</a>
-        <a href="#comparer">Comparer</a>
+        <a href="#historique">Mes essais</a>
+        <a href="#texture">Dépannage</a>
         <a href="https://colzotto.fr/">Colzotto.fr</a>
       </nav>
     </div>
@@ -52,7 +53,7 @@
     <section class="wrap hero" aria-labelledby="titre">
       <div class="hero-copy">
         <h1 id="titre">Carnet de cuisson <em>du colzotto</em></h1>
-        <p class="lede">Combien de bouillon as-tu versé ? À quel moment le blé est devenu tendre ? Garde les repères qui t’aideront au prochain essai.</p>
+        <p class="lede">Combien de bouillon as-tu versé ? À quel moment le blé est devenu tendre ? Garde tes notes et compare le temps, le bouillon et la texture d’un essai à l’autre.</p>
         <div class="actions">
           <a class="button" href="#essai">Noter ma cuisson</a>
           <a class="button button-secondary" href="https://colzotto.fr/recette.html">Voir la recette</a>
@@ -74,7 +75,7 @@
           <li>Indique le volume de bouillon réellement versé. La <a href="https://colzotto.fr/recette.html#ingredients">liste des ingrédients</a> te donne les quantités de départ.</li>
           <li>Décris la texture et ce que tu ajusterais la prochaine fois.</li>
         </ol>
-        <p>Ton dernier essai est conservé dans ce navigateur. Garde une copie de tes notes si tu veux les comparer plus tard.</p>
+        <p>Tes essais restent dans ce navigateur. Après deux cuissons, <a href="#historique">compare tes notes et tes mesures</a>.</p>
         <p>Pour ton prochain essai, découvre les <a href="https://colzotto.fr/variantes.html">variantes du colzotto</a> aux champignons, aux légumes de printemps ou sans fromage.</p>
       </div>
       <form class="sheet" id="carnet">
@@ -89,15 +90,49 @@
         <label for="notes">Texture et ajustements
           <textarea id="notes" name="notes" rows="4" maxlength="800" placeholder="Le blé était-il tendre ?"></textarea>
         </label>
-        <button class="button" type="submit" disabled>Garder mon essai</button>
+        <div class="form-actions">
+          <button class="button" type="submit" disabled>Enregistrer mon essai</button>
+          <a href="#historique">Voir mes essais</a>
+        </div>
         <p id="statut" class="status" role="status"></p>
         <noscript>Active JavaScript pour conserver tes notes dans le navigateur.</noscript>
       </form>
+    </section>
+
+    <section class="wrap history" id="historique" aria-labelledby="historique-titre">
+      <h2 id="historique-titre">Mes essais de cuisson</h2>
+      <p id="historique-statut" role="status">Les essais sont conservés dans le navigateur où tu les saisis.</p>
+      <div id="comparaison" hidden>
+        <div class="history-grid">
+          <div class="sheet" id="fiche-reference">
+            <label for="essai-reference">Essai de référence
+              <select id="essai-reference"></select>
+            </label>
+            <dl>
+              <div><dt>Cuisson</dt><dd data-duree></dd></div>
+              <div><dt>Bouillon</dt><dd data-bouillon></dd></div>
+            </dl>
+            <p class="history-notes" data-notes></p>
+          </div>
+          <div class="sheet" id="fiche-comparer" hidden>
+            <label for="essai-comparer">Essai à comparer
+              <select id="essai-comparer"></select>
+            </label>
+            <dl>
+              <div><dt>Cuisson</dt><dd data-duree></dd></div>
+              <div><dt>Bouillon</dt><dd data-bouillon></dd></div>
+            </dl>
+            <p class="history-notes" data-notes></p>
+          </div>
+        </div>
+        <p class="history-delta" id="ecart" role="status" hidden></p>
+      </div>
     </section>
     <section class="wrap journal" id="comparer" aria-labelledby="comparer-titre">
       <div>
         <h2 id="comparer-titre">Comment comparer deux cuissons de colzotto ?</h2>
         <p>Choisis un seul ajustement pour le prochain essai, comme le volume de bouillon ou la durée à feu doux. Garde la même quantité de blé pour comparer le résultat. Si le plat est encore sur le feu, <a href="#texture">vérifie d’abord sa texture</a>.</p>
+        <p>Tu as déjà cuisiné deux fois ? <a href="#historique">Compare tes essais enregistrés</a>.</p>
       </div>
       <div class="guide">
         <ol>
