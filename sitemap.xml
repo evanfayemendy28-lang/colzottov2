@@ -7,4 +7,10 @@
       <image:loc>https://colzotto.com/assets/colzotto-cuisson-1536.jpg</image:loc>
     </image:image>
   </url>
+  <url>
+    <loc>https://colzotto.com/rattraper-colzotto.html</loc>
+    <image:image>
+      <image:loc>https://colzotto.com/assets/colzotto-cuisson-1536.jpg</image:loc>
+    </image:image>
+  </url>
 </urlset>

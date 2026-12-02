@@ -195,3 +195,15 @@ textarea { resize: vertical; }
 .backup-actions { margin-block: 1rem .25rem; }
 #sauvegarde-statut { margin-block: .4rem 1rem; }
 #sauvegarde-statut:empty { display: none; }
+
+.navlinks a[aria-current="page"] { color: var(--gold-ink); text-decoration: underline; }
+.guide-article { max-width: 790px; margin-inline: auto; padding-block: clamp(2rem, 6vw, 4.75rem); }
+.guide-article h1 { font-size: clamp(2.4rem, 5vw, 4.75rem); }
+.guide-article .lede { max-width: 53ch; }
+.guide-crumb { margin-bottom: 1.65rem; color: var(--muted); font-size: .9rem; }
+.guide-shortcuts { margin-block: 1.5rem; }
+.guide-photo { margin: 0 0 2rem; }
+.guide-photo img { display: block; width: 100%; height: auto; border-radius: 4px; }
+.guide-photo figcaption { margin-top: .35rem; color: var(--muted); font-size: .8rem; }
+.guide-article section { padding-block: 1.5rem; border-top: 1px solid var(--line); }
+.guide-article h2 { font-size: clamp(1.7rem, 3.2vw, 2.75rem); }
