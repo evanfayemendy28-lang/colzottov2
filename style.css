@@ -191,3 +191,7 @@ textarea { resize: vertical; }
 .history-delta { margin: 1rem 0 0; padding: .85rem 1rem; border-left: 2px solid var(--gold); background: #f5eddb; }
 .history + .journal { border-top: 1px solid var(--line); }
 .form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem 1rem; }
+
+.backup-actions { margin-block: 1rem .25rem; }
+#sauvegarde-statut { margin-block: .4rem 1rem; }
+#sauvegarde-statut:empty { display: none; }

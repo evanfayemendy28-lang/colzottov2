@@ -32,8 +32,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&amp;display=swap">
-  <link rel="stylesheet" href="style.css?v=3">
-  <script src="carnet.js?v=3" defer></script>
+  <link rel="stylesheet" href="style.css?v=4">
+  <script src="carnet.js?v=4" defer></script>
 </head>
 <body>
   <a class="skip" href="#accueil">Aller au contenu</a>
@@ -102,6 +102,12 @@
     <section class="wrap history" id="historique" aria-labelledby="historique-titre">
       <h2 id="historique-titre">Mes essais de cuisson</h2>
       <p id="historique-statut" role="status">Les essais sont conservés dans le navigateur où tu les saisis.</p>
+      <div class="form-actions backup-actions">
+        <button class="button button-secondary" id="export-essais" type="button" disabled>Télécharger mes essais</button>
+        <button class="button button-secondary" id="import-essais" type="button" disabled>Importer une sauvegarde</button>
+        <input id="fichier-essais" type="file" accept=".json,application/json" hidden>
+      </div>
+      <p class="status" id="sauvegarde-statut" role="status"></p>
       <div id="comparaison" hidden>
         <div class="history-grid">
           <div class="sheet" id="fiche-reference">

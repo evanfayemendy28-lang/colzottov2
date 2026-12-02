@@ -4,6 +4,10 @@ const historyStatus = document.querySelector('#historique-statut');
 const comparison = document.querySelector('#comparaison');
 const reference = document.querySelector('#essai-reference');
 const current = document.querySelector('#essai-comparer');
+const exportButton = document.querySelector('#export-essais');
+const importButton = document.querySelector('#import-essais');
+const importFile = document.querySelector('#fichier-essais');
+const backupStatus = document.querySelector('#sauvegarde-statut');
 const storageKey = 'colzotto-carnet-v3';
 const legacyKey = 'colzotto-carnet-v2';
 const fields = ['duree', 'bouillon', 'notes'];
@@ -66,6 +70,7 @@ function afficherComparaison() {
 
 function actualiserHistorique() {
   comparison.hidden = essais.length === 0;
+  exportButton.disabled = essais.length === 0;
   if (essais.length === 0) {
     historyStatus.textContent = 'Ton premier essai apparaîtra ici après l’enregistrement.';
     return;
@@ -115,5 +120,91 @@ carnet.addEventListener('submit', (event) => {
   statut.textContent = 'Ton essai a été ajouté à l’historique.';
 });
 
+
+function exporterEssais() {
+  const fichier = new Blob(
+    [JSON.stringify({ format: 'colzotto-carnet', version: 1, essais }, null, 2)],
+    { type: 'application/json' }
+  );
+  const url = URL.createObjectURL(fichier);
+  const lien = document.createElement('a');
+  lien.href = url;
+  lien.download = 'colzotto-essais.json';
+  document.body.append(lien);
+  lien.click();
+  lien.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  backupStatus.textContent = 'Le téléchargement de la sauvegarde a été lancé.';
+}
+
+function essaiValide(essai) {
+  if (!essai || !fields.every((field) => typeof essai[field] === 'string')) return false;
+  const dateValide = essai.date === null || (typeof essai.date === 'string' && Number.isFinite(Date.parse(essai.date)));
+  return dateValide && fields.some((field) => essai[field].trim()) && essai.notes.length <= 800 &&
+    mesureValide(essai.duree, 1, 300) && mesureValide(essai.bouillon, 0, 20000);
+}
+
+function mesureValide(valeur, minimum, maximum) {
+  if (valeur === '') return true;
+  const nombre = Number(valeur);
+  return valeur.trim() !== '' && Number.isInteger(nombre) && nombre >= minimum && nombre <= maximum;
+}
+
+async function importerEssais(fichier) {
+  if (fichier.size > 10 * 1024 * 1024) {
+    backupStatus.textContent = 'Le fichier est trop volumineux (10 Mo maximum).';
+    return;
+  }
+  let source;
+  try {
+    source = JSON.parse(await fichier.text());
+    if (source?.format !== 'colzotto-carnet' || source.version !== 1 ||
+        !Array.isArray(source.essais) || !source.essais.every(essaiValide)) throw new TypeError();
+  } catch {
+    backupStatus.textContent = 'Ce fichier n’est pas une sauvegarde Colzotto valide.';
+    return;
+  }
+  let ajoutes;
+  try {
+    const historique = lireEssais();
+    const identite = (essai) => JSON.stringify([essai.date, ...fields.map((field) => essai[field])]);
+    const connus = new Set(historique.map(identite));
+    ajoutes = source.essais.filter((essai) => {
+      const cle = identite(essai);
+      if (connus.has(cle)) return false;
+      connus.add(cle);
+      return true;
+    }).map(({ date, duree, bouillon, notes }) => ({ date, duree, bouillon, notes }));
+    if (ajoutes.length === 0) {
+      backupStatus.textContent = 'Le fichier ne contient aucun nouvel essai.';
+      return;
+    }
+    const ordre = (essai) => essai.date ? Date.parse(essai.date) : -Infinity;
+    const fusion = historique.concat(ajoutes).sort((a, b) => ordre(b) - ordre(a));
+    localStorage.setItem(storageKey, JSON.stringify(fusion));
+    essais = fusion;
+  } catch {
+    backupStatus.textContent = 'L’import a échoué. Les essais déjà enregistrés sont conservés.';
+    return;
+  }
+  actualiserHistorique();
+  backupStatus.textContent = ajoutes.length === 1 ? '1 essai importé.' : ajoutes.length + ' essais importés.';
+}
+
+exportButton.addEventListener('click', exporterEssais);
+importButton.addEventListener('click', () => importFile.click());
+importFile.addEventListener('change', async () => {
+  const fichier = importFile.files[0];
+  importFile.value = '';
+  if (!fichier) return;
+  importButton.disabled = true;
+  try {
+    await importerEssais(fichier);
+  } finally {
+    importButton.disabled = false;
+  }
+});
+
 chargerHistorique();
+importButton.disabled = false;
 carnet.querySelector('button').disabled = false;
